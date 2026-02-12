@@ -1,0 +1,52 @@
+{
+  "description": "Sample API responses for AI Exam Generator",
+  "upload_note": {
+    "endpoint": "POST /api/upload-note",
+    "response": {
+      "id": 1,
+      "title": "Biology Chapter 1",
+      "summary": "Photosynthesis is the process by which plants convert light energy into chemical energy. It occurs in chloroplasts, using chlorophyll to absorb light. The light reactions produce ATP and NADPH; the Calvin cycle fixes CO2 into sugars.",
+      "content_preview": "Photosynthesis is the process...",
+      "file_type": "pdf"
+    }
+  },
+  "generate_questions": {
+    "endpoint": "POST /api/generate-questions",
+    "request_body": {
+      "note_id": 1,
+      "question_types": ["mcq", "brief", "descriptive"],
+      "count_per_type": 2
+    },
+    "response": {
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq",
+          "content": "What is the primary pigment responsible for absorbing light in photosynthesis?",
+          "options": ["Chlorophyll", "Carotene", "Xanthophyll", "Anthocyanin"],
+          "correct_answer": "Chlorophyll",
+          "difficulty": "easy",
+          "explanation": "Chlorophyll is the main pigment in chloroplasts."
+        },
+        {
+          "id": 2,
+          "type": "brief",
+          "content": "In which organelle does photosynthesis occur?",
+          "correct_answer": "Chloroplast",
+          "difficulty": "easy"
+        }
+      ],
+      "count": 6
+    }
+  },
+  "submit_exam": {
+    "endpoint": "POST /api/submit-exam",
+    "response": {
+      "result_id": 1,
+      "score": 8,
+      "total_marks": 10,
+      "percentage": 80,
+      "weak_areas": [{"question_id": 3, "topic": "descriptive", "difficulty": "medium"}]
+    }
+  }
+}
